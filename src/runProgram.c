@@ -15,7 +15,7 @@
 #define NEXT ">>> "
 #define CONTINUE "... "
 #define BANNER                                                                 \
-  "xhu " VERSION "  —  integer expression interpreter\n\n"                   \
+  "xhu " VERSION "  —  integer expression interpreter\n\n"                     \
   "  arithmetic   :  + - * / %\n"                                              \
   "  bitwise      :  & | ^ ~ << >>\n"                                          \
   "  logical      :  && || !\n"                                                \
