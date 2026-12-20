@@ -1,133 +1,20 @@
-# xhu 
+## Xhu
 
-`xhu` is a lightweight integer expression interpreter written in C. It supports arithmetic, logical and bitwise operations, control flow, functions, and scoped variables, all implemented through a custom lexer, parser, AST, and evaluator pipeline.
+This was a project initially made for a university club entrance, but now I am rewriting it in Rust; mainly for 3 reasons:
+    - I want to learn Rust.
+    - I want to practically learn PL design.
+    - I wish my language to have a certain niche that encourages me to be its daily user.
 
----
+I am going in the direction of a statically typed scripting language as of now, as bash is full of evil gotchas and awk is just ugh.
 
-## Overview
+I am a huge fan of Frank Herbert's Dune, so there will be references throughout the language.
 
-The interpreter follows a classical compilation pipeline:
+The main features of this language - in the final version - will be static typing, garbage collection, native string handling, arbitrary precision arithmetic, closures, proper error handling, bytecode generation and vm execution among others.
 
-Source Code → Lexer → Tokens → Parser → AST → Evaluator → Result
-
-- The lexer converts raw input into tokens.
-- The parser builds an Abstract Syntax Tree (AST).
-- The evaluator executes the AST using symbol and function tables.
-
----
-
-## Features
-
-- Integer arithmetic: + - * / %
-- Bitwise operations: & | ^ ~ << >>
-- Logical operations: && || !
-- Comparisons: == != < <= > >=
-- Assignment:
-  = += -= *= /= %= <<= >>=
-- Increment / Decrement:
-  ++x  x++  --x  x--
-- Control flow:
-  if (cond) { ... } else { ... }
-  while (cond) { ... }
-  for (init; cond; update) { ... }
-- Loop control:
-  break
-  continue
-- Functions:
-  func name(a, b) { ... return expr }
-- Output:
-  print expr
-  show
-
----
-
-## Project Structure
-
-### Core Components
-
-- Lexer: tokenizes input
-- Parser: builds AST
-- AST: node constructors and memory management
-- Evaluator: executes AST
-
-### Runtime Systems
-
-- Symbol Table: variable bindings with scope
-- Function Table: stores user-defined functions
-- Execution Driver: REPL and file execution
-- Error Handling: centralized error system
-
----
-
-## Building
+Please run the following after cloning:
 
 ```bash
-scripts/build
+cd /path/to/cloned/repo
+git config core.hooksPath ./scripts/hooks/
 
 ```
-
----
-
-## Usage
-
-### REPL
-
-./xhu
-
-### Run a File
-
-./xhu program.xhu
-
----
-
-## Example
-
-x = 10
-y = 20
-
-print x + y
-
-func add(a, b) {
-  return a + b
-}
-
-print add(3, 4)
-
-for (i = 0; i < 5; i = i + 1) {
-  print i
-}
-
----
-
-## Execution Model
-
-- Each block introduces a new scope.
-- Variables are resolved lexically.
-- Functions are globally stored.
-- Evaluation returns structured results.
-
----
-
-## Error Handling
-
-Errors are printed as:
-
-xhu: <message>
-
----
-
-## Design Notes
-
-- Recursive AST evaluation
-- Manual memory management
-- Lexical scoping via chained tables
-- Operator precedence encoded in parser
-
----
-
-## Possible Extensions
-
-- Floating point support
-- Arrays and data structures
-- Bytecode compilation
-- Static typing
